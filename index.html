@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas — Guess the Flag</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Atlas</span>
+      </div>
+
+      <div class="hud" id="hud" aria-live="polite">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="scoreValue">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Streak</span>
+          <span class="hud-value" id="streakValue">0</span>
+        </div>
+        <div class="hud-item" id="statusHudItem">
+          <span class="hud-label" id="statusLabel">Flag</span>
+          <span class="hud-value" id="statusValue">1 / 10</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- Start Screen -->
+      <section class="panel start-screen" id="startScreen" aria-labelledby="startHeading">
+        <div class="start-header">
+          <h1 id="startHeading">Guess the Flag</h1>
+          <p class="muted">
+            Identify flags from around the world. Press <kbd>1</kbd>–<kbd>4</kbd> to answer.
+          </p>
+        </div>
+
+        <div class="setup-stack">
+          <div class="setup-group">
+            <span class="setup-label">Mode</span>
+            <div class="segmented" role="radiogroup" aria-label="Game Mode" id="modeSelector">
+              <button type="button" class="seg-btn active" data-mode="classic">Classic · 10</button>
+              <button type="button" class="seg-btn" data-mode="timed">Timed · 60s</button>
+              <button type="button" class="seg-btn" data-mode="endless">Survival · 3♥</button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <span class="setup-label">Region</span>
+            <div class="pill-group" role="radiogroup" aria-label="Region" id="regionSelector">
+              <button type="button" class="pill-btn active" data-region="all">All</button>
+              <button type="button" class="pill-btn" data-region="Europe">Europe</button>
+              <button type="button" class="pill-btn" data-region="Asia">Asia</button>
+              <button type="button" class="pill-btn" data-region="Americas">Americas</button>
+              <button type="button" class="pill-btn" data-region="Africa & Oceania">Africa &amp; Oceania</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <span class="best-score" id="bestScoreDisplay">Best: <strong>0</strong></span>
+          <button type="button" class="btn btn-primary" id="startBtn">Start</button>
+        </div>
+      </section>
+
+      <!-- Active Game Screen -->
+      <section class="panel game-screen hidden" id="gameScreen" aria-label="Flag Quiz">
+        <div class="game-meta">
+          <span class="mode-tag" id="activeModeTag">Classic</span>
+          <button type="button" class="btn-text" id="quitBtn">End</button>
+        </div>
+
+        <div class="flag-stage">
+          <div class="flag-frame" id="flagContainer" role="img" aria-label="Country flag to guess"></div>
+        </div>
+
+        <div class="hint-row">
+          <button type="button" class="btn-text" id="hintBtn">Hint <kbd>H</kbd></button>
+          <p class="hint-text hidden" id="hintText"></p>
+        </div>
+
+        <div class="options-grid" id="optionsGrid" role="group" aria-label="Answer choices"></div>
+
+        <div class="feedback-bar" id="feedbackBar" aria-live="polite">
+          <div class="feedback-copy">
+            <strong id="feedbackTitle"></strong>
+            <span id="feedbackDetail"></span>
+          </div>
+          <button type="button" class="btn btn-primary hidden" id="nextBtn">
+            Next <kbd>↵</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section class="panel results-screen hidden" id="resultsScreen" aria-labelledby="resultsHeading">
+        <div class="results-header">
+          <p class="results-kicker" id="resultsKicker">Round Complete</p>
+          <h2 id="resultsHeading"><span id="finalScore">0</span> pts</h2>
+          <p class="muted" id="resultsSummary">0 out of 0 correct</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Accuracy</span>
+            <strong class="stat-value" id="statAccuracy">0%</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Streak</span>
+            <strong class="stat-value" id="statStreak">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Best</span>
+            <strong class="stat-value" id="statBest">0</strong>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <ul class="review-list" id="reviewList"></ul>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-ghost" id="changeModeBtn">Setup</button>
+          <button type="button" class="btn btn-primary" id="playAgainBtn">Play Again</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -737,8 +737,10 @@
     el.hintText.classList.add("hidden");
     el.hintText.textContent = "";
 
-    el.feedbackBar.classList.add("hidden");
     el.feedbackBar.classList.remove("is-correct", "is-wrong");
+    el.feedbackTitle.textContent = "";
+    el.feedbackDetail.textContent = "";
+    el.nextBtn.classList.add("hidden");
 
     el.optionsGrid.innerHTML = "";
     state.options.forEach((opt, idx) => {
@@ -757,8 +759,8 @@
   function revealHint() {
     if (state.answered || state.hintUsed) return;
     state.hintUsed = true;
-    el.hintBtn.disabled = true;
-    el.hintText.textContent = `Region: ${state.currentCountry.region} · Capital: ${state.currentCountry.capital}`;
+    el.hintBtn.classList.add("hidden");
+    el.hintText.textContent = `${state.currentCountry.region} · ${state.currentCountry.capital}`;
     el.hintText.classList.remove("hidden");
   }
 
@@ -802,15 +804,15 @@
       }
     });
 
-    el.feedbackBar.classList.remove("hidden");
     el.feedbackBar.classList.add(isCorrect ? "is-correct" : "is-wrong");
-    el.feedbackTitle.textContent = isCorrect ? "Correct!" : `Incorrect — that's ${correctName}`;
-    el.feedbackDetail.textContent = `Capital: ${state.currentCountry.capital} · ${state.currentCountry.region}`;
+    el.feedbackTitle.textContent = isCorrect ? "Correct" : `It's ${correctName}`;
+    el.feedbackDetail.textContent = `${state.currentCountry.capital} · ${state.currentCountry.region}`;
 
     const isLastClassic = state.mode === "classic" && state.currentIndex + 1 >= CLASSIC_LENGTH;
     const isOutOfLives = state.mode === "endless" && state.lives <= 0;
+    el.nextBtn.classList.remove("hidden");
     el.nextBtn.innerHTML =
-      isLastClassic || isOutOfLives ? `See Results <kbd>Enter</kbd>` : `Next Flag <kbd>Enter</kbd>`;
+      isLastClassic || isOutOfLives ? `Results <kbd>↵</kbd>` : `Next <kbd>↵</kbd>`;
 
     updateHud();
   }
@@ -831,6 +833,7 @@
 
   function finishGame(kickerText) {
     stopTimer();
+    el.progressBar.style.width = "0%";
     const total = state.history.length;
     const correctCount = state.history.filter((h) => h.correct).length;
     const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;

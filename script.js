@@ -522,6 +522,7 @@
   const TIMED_SECONDS = 60;
   const ENDLESS_LIVES = 3;
   const STORAGE_KEY = "atlas_flag_best_scores_v1";
+  const THEME_KEY = "atlas_flag_theme_v1";
 
   const state = {
     mode: "classic",
@@ -579,7 +580,8 @@
     statBest: document.getElementById("statBest"),
     reviewList: document.getElementById("reviewList"),
     changeModeBtn: document.getElementById("changeModeBtn"),
-    playAgainBtn: document.getElementById("playAgainBtn")
+    playAgainBtn: document.getElementById("playAgainBtn"),
+    themeToggle: document.getElementById("themeToggle")
   };
 
   function shuffle(arr) {
@@ -913,5 +915,36 @@
     }
   });
 
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const isDark = theme === "dark";
+    el.themeToggle.setAttribute("aria-pressed", String(isDark));
+    el.themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  function initTheme() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    const prefersDark =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
+  }
+
+  el.themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  });
+
+  initTheme();
   updateStartBestBadge();
 })();
